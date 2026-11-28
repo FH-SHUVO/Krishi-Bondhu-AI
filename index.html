@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>কৃষিবন্ধু এআই - KrishiBondhu AI</title>
+  
+  <!-- Font: Hind Siliguri via Google Fonts with system fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Field Journal CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Standard Website Container -->
+  <div id="app-container">
+    <!-- Top Header with Brand, Navigation and Language Switcher -->
+    <header class="app-header">
+      <div class="brand-wrapper">
+        <div class="brand-badge" aria-hidden="true">🌱</div>
+        <div>
+          <h1 class="brand-title" id="app-title-text">কৃষিবন্ধু এআই</h1>
+          <p class="brand-tagline" id="app-subtitle-text">সহজ পাতার ডাক্তার</p>
+        </div>
+      </div>
+
+      <!-- Top Desktop Navigation Bar -->
+      <nav class="top-nav-bar" aria-label="Main Navigation">
+        <button type="button" class="nav-item active" data-view="home" aria-label="Home">
+          <span class="nav-icon" aria-hidden="true">🏠</span>
+          <span id="nav-text-home">হোম</span>
+        </button>
+        <button type="button" class="nav-item" data-view="check" aria-label="Check">
+          <span class="nav-icon" aria-hidden="true">🩺</span>
+          <span id="nav-text-check">রোগ নির্ণয়</span>
+        </button>
+        <button type="button" class="nav-item" data-view="history" aria-label="History">
+          <span class="nav-icon" aria-hidden="true">📋</span>
+          <span id="nav-text-history">ইতিহাস</span>
+        </button>
+        <button type="button" class="nav-item" data-view="library" aria-label="Library">
+          <span class="nav-icon" aria-hidden="true">📚</span>
+          <span id="nav-text-library">ফসল কোষ</span>
+        </button>
+      </nav>
+
+      <button type="button" class="lang-toggle-btn" id="lang-toggle-btn" aria-label="Toggle language English or Bangla">
+        English
+      </button>
+    </header>
+
+    <main>
+      <!-- 1. HOME VIEW -->
+      <section id="view-home" class="view-section active">
+        <div class="hero-greeting">
+          <h2 id="home-greeting-heading">আসসালামু আলাইকুম, কৃষক ভাই!</h2>
+          <p id="home-greeting-sub">আজ আপনার কোন ফসলের পাতায় বা গাছে সমস্যা দেখা দিয়েছে? নিচে থেকে ফসল বেছে নিন:</p>
+        </div>
+
+        <div class="crop-grid" id="home-crop-grid">
+          <!-- Populated from data.js -->
+        </div>
+
+        <button type="button" class="cta-button" id="home-check-crop-btn">
+          <span>🔍</span>
+          <span id="home-check-btn-text">ফসল পরীক্ষা করুন</span>
+        </button>
+
+        <div style="margin-top: 26px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 id="home-recent-title" style="font-size:1.15rem; color:var(--terracotta-dark);">সাম্প্রতিক স্ক্যান</h3>
+            <button type="button" id="view-all-history-btn" style="background:none; border:none; color:var(--terracotta); font-weight:700; cursor:pointer; font-size:0.9rem;">
+              সব দেখুন →
+            </button>
+          </div>
+          <div id="home-recent-scans">
+            <!-- Dynamic recent scans -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CHECK / DIAGNOSE FLOW -->
+      <section id="view-check" class="view-section">
+        <!-- Step 1: Pick Crop -->
+        <div class="field-card">
+          <div class="field-card-title">
+            <span aria-hidden="true">🌾</span>
+            <span id="step1-title">১. ফসল বেছে নিন</span>
+          </div>
+          <div class="crop-grid" id="check-crop-grid" style="margin: 8px 0 0;">
+            <!-- Populated from data.js -->
+          </div>
+        </div>
+
+        <!-- Step 2: Leaf Photo (Optional) -->
+        <div class="field-card">
+          <div class="field-card-title">
+            <span aria-hidden="true">📸</span>
+            <span id="step2-title">২. পাতার ছবি তুলুন (ঐচ্ছিক)</span>
+          </div>
+          <div class="photo-box">
+            <input type="file" id="camera-file-input" class="hidden-file-input" accept="image/*" capture="environment">
+            
+            <label for="camera-file-input" class="photo-input-label" id="photo-upload-label">
+              <span class="icon" aria-hidden="true">📷</span>
+              <span id="photo-hint-text" style="font-weight:600;">ক্যামেরা দিয়ে পাতার ছবি তুলুন বা গ্যালারি থেকে দিন</span>
+            </label>
+
+            <div class="photo-preview-wrap" id="photo-preview-wrap">
+              <img id="leaf-photo-preview" src="" alt="Captured leaf preview">
+              <div class="photo-controls">
+                <button type="button" class="mini-btn" id="btn-retake-photo">
+                  <span>🔄</span>
+                  <span id="btn-retake-text">ছবি বদলান</span>
+                </button>
+                <button type="button" class="mini-btn danger" id="btn-remove-photo">
+                  <span>❌</span>
+                  <span id="btn-remove-text">ছবি মুছুন</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Symptoms Toggle -->
+        <div class="field-card">
+          <div class="field-card-title">
+            <span aria-hidden="true">🔍</span>
+            <span id="step3-title">৩. পাতায় কী কী লক্ষণ দেখছেন? (অন্তত ২টি চাপুন)</span>
+          </div>
+
+          <div class="symptom-list" id="symptoms-list-container">
+            <!-- Populated dynamically based on chosen crop -->
+          </div>
+
+          <p id="symptom-warning-msg" class="selection-helper-text" style="display:none;"></p>
+
+          <button type="button" class="cta-button" id="btn-diagnose">
+            <span>🩺</span>
+            <span id="btn-diagnose-text">রোগ নির্ণয় করুন</span>
+          </button>
+
+          <button type="button" class="cta-button secondary" id="btn-reset">
+            <span>🔄</span>
+            <span id="btn-reset-text">মুছে আবার শুরু করুন</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. RESULT VIEW -->
+      <section id="view-result" class="view-section" aria-live="polite">
+        <div id="diagnosis-success-box">
+          <h2 id="result-heading-text" style="font-size:1.3rem; color:var(--terracotta-dark); margin-bottom:12px;">পরীক্ষার ফলাফল</h2>
+
+          <!-- Leaf Photo if added -->
+          <img id="result-leaf-photo" class="result-photo-banner" src="" alt="Uploaded diseased leaf sample" style="display:none;">
+
+          <!-- Disease Title Card -->
+          <div class="disease-title-card">
+            <h3 class="disease-name-bn" id="res-prob-bn">ধানের ব্লাস্ট রোগ</h3>
+            <div class="disease-name-en" id="res-prob-en">Rice Blast</div>
+
+            <!-- Match Level Meter -->
+            <div class="match-meter-wrap">
+              <div class="match-status-row" id="res-meter-status">
+                <span>সম্ভাবনা: 🟢 খুব বেশি</span>
+                <span>85%</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill high" id="res-meter-fill" style="width: 85%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Audio Read Aloud button -->
+          <div class="audio-bar">
+            <button type="button" class="audio-btn" id="btn-read-aloud">
+              <span>🔊</span>
+              <span>পড়ে শোনান</span>
+            </button>
+          </div>
+
+          <!-- 3 Detail Tabs -->
+          <div class="field-card" style="padding:16px 14px;">
+            <div class="tab-header" role="tablist">
+              <button type="button" class="tab-btn active" role="tab" data-tab="symptoms" id="tab-btn-symptoms">লক্ষণ ও কারণ</button>
+              <button type="button" class="tab-btn" role="tab" data-tab="treatment" id="tab-btn-treatment">চিকিৎসা ও দমন</button>
+              <button type="button" class="tab-btn" role="tab" data-tab="prevention" id="tab-btn-prevention">প্রতিরোধের উপায়</button>
+            </div>
+
+            <!-- Tab Panes -->
+            <div class="tab-pane active" id="tab-content-symptoms" role="tabpanel"></div>
+            <div class="tab-pane" id="tab-content-treatment" role="tabpanel"></div>
+            <div class="tab-pane" id="tab-content-prevention" role="tabpanel"></div>
+          </div>
+
+          <!-- Second Match (Could also be...) -->
+          <div id="secondary-match-container"></div>
+
+          <!-- DAE Warning Banner -->
+          <div class="dae-alert-banner">
+            <span style="font-size:1.4rem;">🏛️</span>
+            <div id="dae-warning-text">সতর্কতা: সঠিক ঔষধ ও মাত্রার জন্য আপনার এলাকার কৃষি কর্মকর্তা (DAE) এর সাথে পরামর্শ করুন।</div>
+          </div>
+
+          <button type="button" class="cta-button" id="btn-recheck">
+            <span>🔄</span>
+            <span id="btn-recheck-text">নতুন পরীক্ষা করুন</span>
+          </button>
+        </div>
+
+        <!-- Gentle "Not Sure" Fallback Container -->
+        <div id="not-sure-box" style="display:none;"></div>
+      </section>
+
+      <!-- 4. HISTORY VIEW -->
+      <section id="view-history" class="view-section">
+        <h2 id="history-heading-text" style="font-size:1.3rem; color:var(--terracotta-dark); margin-bottom:14px;">আগের পরীক্ষার ইতিহাস</h2>
+        <div class="history-list" id="history-items-container">
+          <!-- Populated from localStorage -->
+        </div>
+      </section>
+
+      <!-- 5. LIBRARY VIEW -->
+      <section id="view-library" class="view-section">
+        <h2 id="library-heading-text" style="font-size:1.3rem; color:var(--terracotta-dark); margin-bottom:4px;">ফসলের রোগ কোষ (১১টি সমস্যা)</h2>
+        <p id="library-sub-text" style="color:var(--text-muted); font-size:0.95rem; margin-bottom:16px;">যেকোনো সমস্যার ওপর ট্যাপ করে বিস্তারিত তথ্য ও সমাধান জানুন।</p>
+        
+        <div id="library-list-container">
+          <!-- Populated from data.js -->
+        </div>
+      </section>
+    </main>
+
+        <!-- Toast Notice Container for Voice or Errors -->
+        <div id="toast-msg" class="toast-notice" role="alert"></div>
+      </div>
+
+  <!-- JavaScript Modules (Loaded synchronously for zero-setup file:// compatibility) -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
